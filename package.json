@@ -1,0 +1,32 @@
+{
+  "name": "attendance-management-system",
+  "version": "1.0.0",
+  "description": "Full-stack attendance management system",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix Frontend install --include=dev && npm --prefix Frontend run build",
+    "vercel-build": "npm --prefix Frontend install --include=dev && npm --prefix Frontend run build",
+    "install-backend": "npm --prefix Backend install"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.1",
+    "form-data": "^4.0.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.1.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "passport": "^0.7.0",
+    "passport-apple": "^2.0.2",
+    "passport-google-oauth20": "^2.0.0",
+    "socket.io": "^4.6.1",
+    "uuid": "^9.0.0"
+  }
+}

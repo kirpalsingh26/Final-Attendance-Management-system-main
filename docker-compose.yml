@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: attendance-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin123
+    networks:
+      - attendance-network
+
+  # Node.js Backend Server
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: attendance-server
+    ports:
+      - "5005:5005"
+    environment:
+      - NODE_ENV=production
+      - PORT=5005
+      - MONGODB_URI=mongodb://admin:admin123@mongodb:27017/attendance?authSource=admin
+      - JWT_SECRET=super_secret_jwt_key_2024
+      - JWT_REFRESH_SECRET=super_secret_refresh_key_2024
+      - FACE_ENGINE_URL=http://face-engine:8000
+    depends_on:
+      - mongodb
+    networks:
+      - attendance-network
+
+  # React Frontend Client
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: attendance-client
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5005/api
+      - VITE_SOCKET_URL=http://localhost:5005
+    depends_on:
+      - server
+    networks:
+      - attendance-network
+
+  # Python Face Recognition Engine
+  face-engine:
+    build:
+      context: ./face-engine
+      dockerfile: Dockerfile
+    container_name: attendance-face-engine
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://admin:admin123@mongodb:27017/attendance?authSource=admin
+      - ALLOWED_ORIGINS=http://localhost:5005
+    volumes:
+      - face_data:/app/face_data
+    depends_on:
+      - mongodb
+    networks:
+      - attendance-network
+
+volumes:
+  mongodb_data:
+  face_data:
+
+networks:
+  attendance-network:
+    driver: bridge

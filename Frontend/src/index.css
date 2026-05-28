@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply text-ink;
+  min-height: 100vh;
+  background-color: #f9f1d8;
+  background-image:
+    linear-gradient(transparent 0%, transparent 96%, rgba(60, 42, 10, 0.07) 96%, rgba(60, 42, 10, 0.07) 100%),
+    linear-gradient(90deg, transparent 0%, transparent 96%, rgba(60, 42, 10, 0.05) 96%, rgba(60, 42, 10, 0.05) 100%);
+  background-size: 32px 32px, 32px 32px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(249,241,216,0.6); }
+::-webkit-scrollbar-thumb { @apply bg-primary-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-primary-400; }
+
+/* Focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-paper;
+}
+
+@layer components {
+  /* ── Buttons ────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 font-medium rounded-lg
+           border border-ink/50 bg-paper text-ink
+           shadow-[2px_2px_0_0_rgba(31,41,55,0.4)]
+           transition-all duration-100
+           hover:shadow-[3px_3px_0_0_rgba(31,41,55,0.4)] hover:-translate-y-px
+           active:shadow-none active:translate-y-0.5
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-400
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0;
+  }
+
+  .btn-sm {
+    @apply btn px-3 py-1.5 text-sm;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-500 text-white border-primary-700
+           hover:bg-primary-400 shadow-[2px_2px_0_0_rgba(194,65,12,0.6)]
+           hover:shadow-[3px_3px_0_0_rgba(194,65,12,0.6)];
+  }
+
+  .btn-secondary {
+    @apply btn bg-secondary-400 text-ink border-secondary-600
+           hover:bg-secondary-300 shadow-[2px_2px_0_0_rgba(8,145,178,0.45)]
+           hover:shadow-[3px_3px_0_0_rgba(8,145,178,0.45)];
+  }
+
+  .btn-danger {
+    @apply btn bg-red-500 text-white border-red-700
+           hover:bg-red-400 shadow-[2px_2px_0_0_rgba(185,28,28,0.45)];
+  }
+
+  .btn-success {
+    @apply btn bg-green-500 text-white border-green-700
+           hover:bg-green-400 shadow-[2px_2px_0_0_rgba(21,128,61,0.45)];
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent border-transparent shadow-none
+           hover:bg-primary-100 hover:border-ink/30 hover:shadow-none hover:translate-y-0;
+  }
+
+  /* ── Cards ──────────────────────────────────── */
+  .card {
+    @apply bg-paper rounded-2xl border border-ink/25
+           shadow-[3px_3px_0_0_rgba(31,41,55,0.3)];
+  }
+
+  .card-hover {
+    @apply card transition-all duration-150
+           hover:shadow-[4px_4px_0_0_rgba(31,41,55,0.4)] hover:-translate-y-0.5;
+  }
+
+  /* ── Inputs ─────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-lg border-2 border-ink/30 bg-paper text-ink
+           placeholder-ink/40 transition-all duration-150
+           focus:border-primary-500 focus:ring-0 focus:bg-primary-50/40
+           hover:border-ink/50;
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-ink/80 mb-1.5;
+  }
+
+  /* ── Sidebar ────────────────────────────────── */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           text-ink/70 border-l-4 border-transparent
+           hover:bg-primary-100/80 hover:text-ink hover:border-primary-300
+           transition-all duration-150;
+  }
+
+  .sidebar-link-active {
+    @apply bg-primary-200/80 border-primary-500 text-ink font-semibold;
+  }
+
+  /* ── Badges ─────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold
+           border border-ink/20;
+  }
+
+  .badge-green  { @apply badge bg-green-100  text-green-800  border-green-300; }
+  .badge-red    { @apply badge bg-red-100    text-red-800    border-red-300; }
+  .badge-yellow { @apply badge bg-yellow-100 text-yellow-800 border-yellow-300; }
+  .badge-blue   { @apply badge bg-blue-100   text-blue-800   border-blue-300; }
+  .badge-purple { @apply badge bg-purple-100 text-purple-800 border-purple-300; }
+  .badge-orange { @apply badge bg-orange-100 text-orange-800 border-orange-300; }
+
+  /* ── Stat Card ──────────────────────────────── */
+  .stat-card {
+    @apply card p-5 flex items-center gap-4;
+  }
+
+  .stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center
+           border-2 border-ink/20 flex-shrink-0;
+  }
+
+  /* ── Section Headers ────────────────────────── */
+  .section-title {
+    @apply text-base font-semibold text-ink border-b border-ink/15 pb-3 mb-4;
+  }
+
+  /* ── Empty States ───────────────────────────── */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-14 text-center text-ink/50;
+  }
+
+  /* ── Page Header ────────────────────────────── */
+  .page-header {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6;
+  }
+
+  .page-title {
+    @apply text-2xl font-display text-ink leading-snug;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-ink/60 mt-1;
+  }
+}
+
+/* ── Loading spinner (themed) ───────────────────── */
+.spinner {
+  @apply animate-spin h-5 w-5 border-2 border-primary-500 border-t-transparent rounded-full;
+}
+
+.spinner-sm {
+  @apply animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full;
+}
+
+/* ── Page transition ────────────────────────────── */
+.page-enter {
+  animation: pageEnter 0.22s ease-out both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Subtle enter ───────────────────────────────── */
+.animate-enter {
+  animation: enter 0.18s ease-out;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Retro divider ──────────────────────────────── */
+.retro-divider {
+  @apply border-t-2 border-dashed border-ink/20 my-4;
+}
+
+/* ── Progress bar ───────────────────────────────── */
+.progress-track {
+  @apply h-2 rounded-full bg-ink/10 overflow-hidden;
+}
+
+.progress-bar {
+  @apply h-full rounded-full transition-all duration-500;
+}
